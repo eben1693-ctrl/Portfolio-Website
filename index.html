@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eben Abraham, Data Analyst</title>
+<meta name="description" content="Eben Abraham: Senior Data Analyst and BI Analyst with 9+ years in Power BI, SQL and Excel across banking, insurance, retail and healthcare.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: an analyst's report. The hero chart is the career itself,
+   plotted as a timeline by industry; each role below reads like a finding. */
+:root {
+  --paper: #f3f5f1;
+  --surface: #ffffff;
+  --ink: #14202b;
+  --muted: #5a6670;
+  --rule: #d8ddd5;
+  --accent: #2b55c9;
+  --signal: #d9742f;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f161d; --surface: #16202a; --ink: #e6ebef; --muted: #98a4ae;
+    --rule: #26333f; --accent: #7d9cff; --signal: #f0975a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f161d; --surface: #16202a; --ink: #e6ebef; --muted: #98a4ae;
+  --rule: #26333f; --accent: #7d9cff; --signal: #f0975a; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--font-body); }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.08; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Nav */
+header.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+.logo { font: 600 15px var(--font-mono); color: var(--ink); text-decoration: none; }
+.logo span { color: var(--signal); }
+nav { display: flex; gap: 22px; align-items: center; }
+nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+nav a:hover { color: var(--ink); }
+@media (max-width: 640px) { nav a:not(.cta) { display: none; } }
+nav a.cta { color: var(--paper); background: var(--ink); padding: 7px 14px; border-radius: 6px; }
+
+/* Hero */
+.hero { padding: 72px 0 56px; background-image: linear-gradient(var(--rule) 1px, transparent 1px); background-size: 100% 32px; background-color: var(--paper); }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.hero .wrap > * { min-width: 0; }
+@media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
+.eyebrow { font: 500 13px var(--font-mono); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.hero h1 { font-size: clamp(40px, 5.6vw, 68px); font-weight: 800; letter-spacing: -0.03em; margin: 14px 0 20px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p.lede { font-size: 19px; color: var(--muted); max-width: 52ch; margin: 0 0 28px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--ink); color: var(--ink); background: var(--paper); transition: transform .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+
+.figure { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 20px 20px 14px; box-shadow: 0 18px 40px -24px rgba(20,32,43,.35); }
+.figure-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.figure-head strong { font-family: var(--font-display); font-size: 17px; }
+.figure-head span { font: 12px var(--font-mono); color: var(--muted); }
+.figure svg { width: 100%; height: auto; display: block; margin-top: 10px; }
+.figure figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.pulse { animation: pulse 2.2s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes pulse { 0% { opacity: .55; transform: scale(1); } 100% { opacity: 0; transform: scale(3); } }
+
+/* Stats strip */
+.stats { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: var(--surface); }
+.stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 720px) { .stats .wrap { grid-template-columns: repeat(2, 1fr); } }
+.stat { padding: 22px 16px; border-left: 1px solid var(--rule); }
+.stat:first-child { border-left: 0; }
+.stat b { display: block; font: 600 30px var(--font-mono); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 14px; color: var(--muted); }
+
+/* Sections */
+section.block { padding: 88px 0; background: var(--paper); }
+section.block.alt { background: var(--surface); }
+.section-head { display: grid; grid-template-columns: 180px 1fr; gap: 24px; margin-bottom: 40px; }
+@media (max-width: 720px) { .section-head { grid-template-columns: 1fr; gap: 8px; } }
+.section-head h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; letter-spacing: -0.02em; }
+.section-head p { color: var(--muted); max-width: 62ch; margin: 10px 0 0; }
+
+/* Case studies */
+.projects { display: grid; gap: 20px; }
+.project { display: grid; grid-template-columns: 1fr 230px; gap: 32px; background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 10px; padding: 28px 30px; }
+.project > * { min-width: 0; }
+@media (max-width: 760px) { .project { grid-template-columns: 1fr; gap: 18px; padding: 24px 20px; } }
+.project h3 { font-size: 25px; font-weight: 600; margin: 6px 0 14px; }
+.project dl { display: grid; grid-template-columns: 92px 1fr; gap: 6px 16px; margin: 0 0 16px; }
+@media (max-width: 480px) { .project dl { grid-template-columns: 1fr; gap: 0 0; } .project dd { margin-bottom: 10px; } }
+.project dt { font: 500 12px/1.9 var(--font-mono); color: var(--muted); text-transform: uppercase; }
+.project dd { margin: 0; max-width: 62ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font: 12px var(--font-mono); padding: 3px 9px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); }
+.result { border-left: 1px dashed var(--rule); padding-left: 24px; display: flex; flex-direction: column; justify-content: center; }
+@media (max-width: 760px) { .result { border-left: 0; padding-left: 0; border-top: 1px dashed var(--rule); padding-top: 16px; } }
+.result b { font: 600 48px/1 var(--font-mono); color: var(--signal); letter-spacing: -0.03em; }
+.result span { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.result small { font: 12px var(--font-mono); color: var(--muted); margin-top: 14px; text-transform: uppercase; }
+
+/* Skills as a data dictionary */
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; }
+th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font: 500 12px var(--font-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--paper); }
+td.field { font: 600 14px var(--font-mono); white-space: nowrap; }
+td.type { font: 13px var(--font-mono); color: var(--accent); white-space: nowrap; }
+
+/* Timeline */
+.timeline { display: grid; border-left: 2px solid var(--rule); margin-left: 6px; }
+.entry { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 0 0 36px 28px; position: relative; }
+.entry:last-child { padding-bottom: 0; }
+.entry::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); }
+@media (max-width: 640px) { .entry { grid-template-columns: 1fr; gap: 4px; } }
+.entry .when { font: 13px/1.9 var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.entry h3 { font-size: 20px; font-weight: 600; }
+.entry .org { color: var(--muted); font-size: 15px; margin: 2px 0 8px; }
+.entry ul { margin: 0; padding-left: 18px; max-width: 66ch; }
+.creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 48px; }
+.cred { border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; background: var(--surface); }
+.cred b { display: block; font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+.cred span { font-size: 14px; color: var(--muted); }
+
+/* Contact */
+.contact { padding: 96px 0; background: var(--ink); color: var(--paper); }
+.contact .eyebrow { color: inherit; opacity: .6; }
+.contact h2 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; letter-spacing: -0.02em; max-width: 18ch; margin-top: 12px; }
+.contact p { opacity: .75; max-width: 56ch; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 32px; }
+.contact-grid a, .contact-grid button { display: block; text-align: left; padding: 16px 18px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--paper) 25%, var(--ink)); color: var(--paper); text-decoration: none; background: transparent; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.contact-grid a:hover, .contact-grid button:hover { border-color: var(--signal); }
+.contact-grid small { display: block; font: 12px var(--font-mono); text-transform: uppercase; opacity: .65; margin-bottom: 4px; }
+footer { padding: 24px 0; background: var(--ink); color: var(--paper); font: 13px var(--font-mono); border-top: 1px solid color-mix(in srgb, var(--paper) 15%, var(--ink)); }
+footer .wrap { opacity: .6; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">eben.abraham<span>()</span></a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Eben Abraham · Senior Data &amp; BI Analyst · Yonkers, NY</div>
+        <h1>Nine years turning raw data into <em>reports people trust.</em></h1>
+        <p class="lede">I build Power BI dashboards, write the SQL behind them and check every number before it reaches a stakeholder. Banking, insurance, retail and healthcare so far. Now based in New York and a U.S. Permanent Resident.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">See my work ↓</a>
+          <a class="btn" href="EbenAbraham_Data_Analytics_BI.pdf">Résumé (PDF)</a>
+        </div>
+      </div>
+
+      <figure class="figure">
+        <div class="figure-head">
+          <strong>Career by industry</strong>
+          <span>2015 – 2026</span>
+        </div>
+        <svg id="careerChart" viewBox="0 0 520 250" role="img" aria-label="Timeline: healthcare 2015 to 2017, insurance 2018 to 2022, retail 2022 to 2023, banking 2023 to 2025, freelance 2025 to 2026"></svg>
+        <figcaption>Four industries, one constant: Power BI and SQL.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="stats" aria-label="At a glance">
+    <div class="wrap">
+      <div class="stat"><b>9+</b><span>years in analytics and BI</span></div>
+      <div class="stat"><b>50+</b><span>enterprise reports moved to Power BI</span></div>
+      <div class="stat"><b>~200</b><span>SQL Server tables validated in a Data Lake migration</span></div>
+      <div class="stat"><b>100+</b><span>retail brands analysed</span></div>
+    </div>
+  </div>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">01 / Work</div>
+        <div>
+          <h2>Selected work</h2>
+          <p>Four pieces of work from my roles, written as the problem, what I did and what came of it. Client data stays confidential; the methods are mine to share.</p>
+        </div>
+      </div>
+
+      <div class="projects">
+        <article class="project">
+          <div>
+            <div class="eyebrow">Mashreq Bank · 2023 – 2025</div>
+            <h3>MicroStrategy to Power BI migration</h3>
+            <dl>
+              <dt>Problem</dt><dd>Business-critical banking reports lived in MicroStrategy and needed to move to Power BI without breaking what teams relied on.</dd>
+              <dt>Approach</dt><dd>Redeveloped each report in Power BI with better visuals and interactivity, then took over workspace administration, access, security and distribution.</dd>
+              <dt>Outcome</dt><dd>50+ enterprise reports running in Power BI, and junior analysts mentored on SQL, Power BI and data validation along the way.</dd>
+            </dl>
+            <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">SQL</span><span class="tag">MicroStrategy</span><span class="tag">BI governance</span></div>
+          </div>
+          <div class="result">
+            <b>50+</b>
+            <span>enterprise reports migrated and redeveloped</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <div>
+            <div class="eyebrow">Mashreq Bank · 2023 – 2025</div>
+            <h3>Data Lake migration quality assurance</h3>
+            <dl>
+              <dt>Problem</dt><dd>Customer, transaction, credit-risk and general-ledger tables were moving from SQL Server into a central Data Lake. Any silent loss would reach every downstream report.</dd>
+              <dt>Approach</dt><dd>Source-to-target checks, reconciliation, completeness and integrity testing on every table. I also delivered validated datasets for UAE banking benchmarks with McKinsey, BCG and PwC.</dd>
+              <dt>Outcome</dt><dd>A verified migration of about 200 tables, plus monthly, quarterly and annual benchmark datasets delivered on time.</dd>
+            </dl>
+            <div class="tags"><span class="tag">SQL Server</span><span class="tag">Data Lake</span><span class="tag">Reconciliation</span><span class="tag">Data quality</span></div>
+          </div>
+          <div class="result">
+            <b>~200</b>
+            <span>tables checked source-to-target</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <div>
+            <div class="eyebrow">Alshaya Group · 2022 – 2023</div>
+            <h3>Ramadan campaign and loyalty analytics</h3>
+            <dl>
+              <dt>Problem</dt><dd>Across 100+ brands including H&amp;M, Starbucks and Bath &amp; Body Works, leadership wanted to know which promotions and loyalty behaviours actually moved sales in UAE, KSA, Kuwait and Qatar.</dd>
+              <dt>Approach</dt><dd>Pre/post campaign analysis of sales and customer behaviour; ACV, ATV, UPT, CLV, retention and churn by segment; Aura loyalty enrolment, redemption and cross-brand purchasing. Built in SQL on Databricks and GCP, served in self-service Power BI.</dd>
+              <dt>Outcome</dt><dd>Ramadan insights recognised by the CEO and senior executives.</dd>
+            </dl>
+            <div class="tags"><span class="tag">SQL</span><span class="tag">Databricks</span><span class="tag">GCP</span><span class="tag">Power BI</span><span class="tag">Segmentation</span></div>
+          </div>
+          <div class="result">
+            <b>CEO</b>
+            <span>recognition for actionable Ramadan insights</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <div>
+            <div class="eyebrow">Arthur J. Gallagher · 2018 – 2022</div>
+            <h3>Power BI modelling and standards for U.S. and U.K. teams</h3>
+            <dl>
+              <dt>Problem</dt><dd>Reporting differed across regions and divisions, and some Power BI reports were slow to load and refresh.</dd>
+              <dt>Approach</dt><dd>Designed dimensional models over multiple fact and dimension tables; tuned DAX, Power Query and data loading; set RLS, scheduled and incremental refresh; wrote shared data definitions and visual standards.</dd>
+              <dt>Outcome</dt><dd>Faster, standardised reporting across regions. Star Award 2021 and Superstar Award 2022.</dd>
+            </dl>
+            <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">RLS</span><span class="tag">Data modelling</span></div>
+          </div>
+          <div class="result">
+            <b>2</b>
+            <span>performance awards: Star (2021) and Superstar (2022)</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">02 / Skills</div>
+        <div>
+          <h2>Data dictionary</h2>
+          <p>My toolkit, documented the way I'd document a table.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Field</th><th>Type</th><th>Values</th></tr></thead>
+          <tbody>
+            <tr><td class="field">bi_visualisation</td><td class="type">core</td><td>Power BI, DAX, Power Query, Power BI Service, RLS, scheduled and incremental refresh, Tableau, Cognos, MicroStrategy</td></tr>
+            <tr><td class="field">sql</td><td class="type">core</td><td>Joins, window functions, CTEs, subqueries, stored procedures, query optimisation · SQL Server, Oracle, SSMS</td></tr>
+            <tr><td class="field">data_platforms</td><td class="type">cloud</td><td>Databricks, Snowflake, GCP, Azure, Azure Machine Learning, Data Lake</td></tr>
+            <tr><td class="field">analytics_methods</td><td class="type">method</td><td>KPI development, data modelling, trend and root-cause analysis, data storytelling, validation and reconciliation, report automation</td></tr>
+            <tr><td class="field">domains</td><td class="type">industry</td><td>Banking, retail and loyalty, insurance and risk, healthcare operations, customer retention and churn</td></tr>
+            <tr><td class="field">python_ai</td><td class="type">supporting</td><td>Python, pandas, NumPy, Matplotlib, machine learning fundamentals, ChatGPT, Claude, Gemini, Microsoft Copilot</td></tr>
+            <tr><td class="field">delivery</td><td class="type">soft skill</td><td>Requirements gathering, stakeholder collaboration, BI governance, team mentoring</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">03 / Experience</div>
+        <div>
+          <h2>Experience</h2>
+          <p>Most recent first.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="entry">
+          <div class="when">Nov 2025 – Oct 2026</div>
+          <div>
+            <h3>Independent Freelance Data Analyst</h3>
+            <div class="org">United States</div>
+            <ul>
+              <li>Freelance data analysis, Excel and business reporting work.</li>
+              <li>Relocated to the U.S. and obtained Permanent Resident status.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="when">Sep 2023 – Oct 2025</div>
+          <div>
+            <h3>Assistant Manager, Analytics</h3>
+            <div class="org">Mashreq Bank · Bangalore, India</div>
+            <ul>
+              <li>Migrated 50+ enterprise reports from MicroStrategy to Power BI.</li>
+              <li>Validated ~200 SQL Server tables moving into a centralised Data Lake.</li>
+              <li>Delivered UAE banking benchmark datasets with McKinsey, BCG and PwC.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="when">Oct 2022 – Sep 2023</div>
+          <div>
+            <h3>Lead Data Analyst</h3>
+            <div class="org">Alshaya Group · Bangalore, India</div>
+            <ul>
+              <li>Customer, loyalty, promotion and product analytics across 100+ international brands.</li>
+              <li>Self-service Power BI dashboards on Databricks and GCP; CEO recognition for Ramadan insights.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="when">Jun 2018 – Sep 2022</div>
+          <div>
+            <h3>Senior Data Analyst</h3>
+            <div class="org">Arthur J. Gallagher · Bangalore, India</div>
+            <ul>
+              <li>Power BI dashboards and dimensional models for U.S. and U.K. stakeholders.</li>
+              <li>Standardised BI frameworks; built Excel HR and employee engagement dashboards.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="when">Jun 2015 – Apr 2017</div>
+          <div>
+            <h3>Data Analyst</h3>
+            <div class="org">eClinicalWorks · Ahmedabad, India</div>
+            <ul>
+              <li>SQL and Cognos analysis of EHR, billing and operational data for U.S. healthcare.</li>
+              <li>SLA, CSAT and backlog root-cause analysis across 20+ teams.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="creds">
+        <div class="cred"><b>Microsoft Certified: Power BI Data Analyst</b><span>PL-300</span></div>
+        <div class="cred"><b>HackerRank SQL (Advanced)</b><span>Certification</span></div>
+        <div class="cred"><b>B.E. Computer Science</b><span>RGPV University, Bhopal · 2011 – 2015</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">04 / Contact</div>
+    <h2>Hiring a data or BI analyst? Let's talk.</h2>
+    <p>I'm looking for Senior Data Analyst and BI Analyst roles in the New York area or remote. Email or LinkedIn reaches me fastest.</p>
+    <div class="contact-grid">
+      <button type="button" id="copyEmail" data-email="eben.1693@gmail.com"><small>Email · click to copy</small>eben.1693@gmail.com</button>
+      <a href="https://www.linkedin.com/in/abrahameben"><small>LinkedIn</small>linkedin.com/in/abrahameben</a>
+      <a href="EbenAbraham_Data_Analytics_BI.pdf"><small>Résumé</small>Download PDF</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© <span id="year">2026</span> Eben Abraham · Yonkers, NY</div></footer>
+
+<script>
+(function () {
+  // Hero chart: career timeline by industry (years from the résumé).
+  var roles = [
+    { label: "Healthcare", org: "eClinicalWorks", start: 2015.42, end: 2017.25 },
+    { label: "Insurance", org: "Arthur J. Gallagher", start: 2018.42, end: 2022.67 },
+    { label: "Retail", org: "Alshaya Group", start: 2022.75, end: 2023.67 },
+    { label: "Banking", org: "Mashreq Bank", start: 2023.67, end: 2025.75 },
+    { label: "Freelance", org: "U.S.", start: 2025.83, end: 2026.75 }
+  ];
+  var svg = document.getElementById("careerChart");
+  var W = 520, H = 250, L = 92, R = 16, T = 8, B = 28;
+  var x0 = 2015, x1 = 2027;
+  var x = function (yr) { return L + (yr - x0) * (W - L - R) / (x1 - x0); };
+  var rowH = (H - T - B) / roles.length;
+  var ns = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    var n = document.createElementNS(ns, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    svg.appendChild(n); return n;
+  }
+  for (var yr = 2015; yr <= 2027; yr += 2) {
+    el("line", { x1: x(yr), x2: x(yr), y1: T, y2: H - B, stroke: "var(--rule)", "stroke-width": 1 });
+    el("text", { x: x(yr), y: H - 8, "text-anchor": "middle", fill: "var(--muted)", "font-size": 11, "font-family": "var(--font-mono)" }, String(yr));
+  }
+  roles.forEach(function (r, i) {
+    var cy = T + rowH * i + rowH / 2;
+    var isLast = i === roles.length - 1;
+    el("text", { x: L - 10, y: cy + 4, "text-anchor": "end", fill: "var(--ink)", "font-size": 12, "font-weight": 600, "font-family": "var(--font-mono)" }, r.label);
+    el("rect", { x: x(r.start), y: cy - 9, width: Math.max(4, x(r.end) - x(r.start)), height: 18, rx: 4, fill: isLast ? "var(--signal)" : "var(--accent)", opacity: isLast ? 1 : 0.85 });
+    if (isLast) return;
+    var inside = x(r.end) - x(r.start) > 110;
+    var after = !inside && r.end < 2025;
+    el("text", {
+      x: inside ? x(r.start) + 8 : (after ? x(r.end) + 6 : x(r.start) - 6), y: cy + 4,
+      "text-anchor": inside || after ? "start" : "end",
+      fill: inside ? "var(--surface)" : "var(--muted)", "font-size": 11, "font-family": "var(--font-body)"
+    }, r.org);
+  });
+  var lastRow = roles[roles.length - 1];
+  var cyLast = T + rowH * (roles.length - 1) + rowH / 2;
+  el("circle", { cx: x(lastRow.end), cy: cyLast, r: 5, fill: "var(--signal)", "class": "pulse" });
+  el("text", { x: x(lastRow.start) - 8, y: cyLast + 4, "text-anchor": "end", fill: "var(--signal)", "font-size": 11, "font-weight": 600, "font-family": "var(--font-mono)" }, "now in NY →");
+
+  // Copy email
+  var btn = document.getElementById("copyEmail");
+  btn.addEventListener("click", function () {
+    var email = btn.getAttribute("data-email"), small = btn.querySelector("small");
+    function done(msg) { small.textContent = msg; setTimeout(function () { small.textContent = "Email · click to copy"; }, 2000); }
+    try {
+      navigator.clipboard.writeText(email).then(function () { done("Copied"); }, function () { done("Select the address to copy it"); });
+    } catch (e) { done("Select the address to copy it"); }
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
