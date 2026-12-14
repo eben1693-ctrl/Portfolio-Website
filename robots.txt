@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://eben1693-ctrl.github.io/Portfolio-Website/sitemap.xml

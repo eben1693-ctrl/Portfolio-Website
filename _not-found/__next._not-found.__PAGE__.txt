@@ -1,0 +1,31 @@
+1:"$Sreact.fragment"
+2:"/Portfolio-Website/_next/static/chunks/18_2sh6z5mk_1.js"
+3:I[93963,["$2"],"Header"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[22016,["$2"],""]
+d:I[97367,["$2"],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$2"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$2"],"$13"]
+:HL["/Portfolio-Website/_next/static/chunks/0ragej5pf0l-1.css","style"]
+8:X
+b:X
+b:C
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"mx-auto w-full max-w-6xl px-5 py-24","children":[["$","h1",null,{"className":"text-4xl font-bold","children":"Page not found"}],["$","p",null,{"className":"my-5 text-muted","children":"That address does not exist on this site."}],["$","$L6",null,{"href":"/","className":"inline-block rounded-full px-6 py-3 text-sm font-bold bg-primary text-on-primary","children":"Go to the home page"}]]}],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$8"}}]]
+9:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Portfolio-Website/_next/static/chunks/0ragej5pf0l-1.css","precedence":"next"}],["$","script","script-0",{"src":"/Portfolio-Website/_next/static/chunks/18_2sh6z5mk_1.js","async":true}]],["$","html",null,{"lang":"en","className":"_1ltb7q_variable vGkobG_variable antialiased","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"var t;try{t=localStorage.getItem(\"theme\")}catch(e){}if(t!==\"light\"&&t!==\"dark\")t=matchMedia(\"(prefers-color-scheme: dark)\").matches?\"dark\":\"light\";document.documentElement.dataset.theme=t"}}]}],["$","body",null,{"className":"flex min-h-screen flex-col","children":[["$","a",null,{"href":"#main","className":"sr-only focus:not-sr-only focus:p-3","children":"Skip to content"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Eben Abraham\",\"url\":\"https://eben1693-ctrl.github.io/Portfolio-Website\",\"sameAs\":[\"https://github.com/eben1693-ctrl\",\"https://www.linkedin.com/in/abrahameben\"]}"}}],["$","$L3",null,{}],["$","main",null,{"id":"main","className":"flex-1","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","div",null,{"className":"hero-in","children":["$","$L5",null,{}]}],"templateStyles":[],"templateScripts":null,"notFound":[["$","div",null,{"className":"mx-auto w-full max-w-6xl px-5 py-24","children":[["$","h1",null,{"className":"text-4xl font-bold","children":"Page not found"}],["$","p",null,{"className":"my-5 text-muted","children":"That address does not exist on this site."}],["$","$L6",null,{"href":"/","className":"inline-block rounded-full px-6 py-3 text-sm font-bold bg-primary text-on-primary","children":"Go to the home page"}]]}],[]]}]}],["$","footer",null,{"className":"border-t border-line py-8 text-sm text-muted","children":["$","div",null,{"className":"mx-auto w-full max-w-6xl px-5 flex flex-wrap justify-between gap-3","children":[["$","p",null,{"children":["Eben Abraham"," · Yonkers, NY"]}],["$","p",null,{"className":"flex gap-4","children":[["$","a",null,{"href":"https://github.com/eben1693-ctrl","className":"hover:text-ink","children":"GitHub"}],["$","a",null,{"href":"https://www.linkedin.com/in/abrahameben","className":"hover:text-ink","children":"LinkedIn"}]]}]]}]}]]}]]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Eben Abraham | Business Intelligence & Data Analytics"}],["$","meta","1",{"name":"description","content":"Business intelligence and data analytics professional with 9+ years in Power BI, SQL and enterprise reporting, also building skills in Python and AI."}],["$","link","2",{"rel":"canonical","href":"https://eben1693-ctrl.github.io/Portfolio-Website/"}],["$","meta","3",{"property":"og:title","content":"Eben Abraham"}],["$","meta","4",{"property":"og:description","content":"Business intelligence and data analytics professional with 9+ years in Power BI, SQL and enterprise reporting, also building skills in Python and AI."}],["$","meta","5",{"property":"og:site_name","content":"Eben Abraham"}],["$","meta","6",{"property":"og:image","content":"https://eben1693-ctrl.github.io/Portfolio-Website/projects/portfolio.png"}],["$","meta","7",{"property":"og:type","content":"website"}],["$","meta","8",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","9",{"name":"twitter:title","content":"Eben Abraham"}],["$","meta","10",{"name":"twitter:description","content":"Business intelligence and data analytics professional with 9+ years in Power BI, SQL and enterprise reporting, also building skills in Python and AI."}],["$","meta","11",{"name":"twitter:image","content":"https://eben1693-ctrl.github.io/Portfolio-Website/projects/portfolio.png"}],"$L15","$L16"]}]}],null]}],"$L17"]}],"p":"$@18","v":null,"s":"$8"}},"u":"$@19","b":"wkv_8_CgCW3jzFC_o86Im"}
+1a:I[27201,["$2"],"IconMark"]
+f:null
+15:["$","link","12",{"rel":"icon","href":"/Portfolio-Website/icon.svg?icon.318h690hhq_nz.svg","sizes":"any","type":"image/svg+xml"}]
+16:["$","$L1a","13",{}]
+17:["$","meta",null,{"name":"next-size-adjust","content":""}]
+8:300
+19:true
+8:C
+a:"$undefined"
+7:"$undefined"
+18:"$undefined"
+10:"$undefined"
